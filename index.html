@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+    font-family: Georgia, serif;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.carta {
+    max-width: 750px;
+    padding: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-weight: normal;
+    font-size: 36px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+#texto {
+    font-size: 20px;
+    line-height: 1.8;
+    min-height: 220px;
+    opacity: 0.9;
+}
+
+#playBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(255,255,255,0.1);
+    color: #f5f5f5;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#playBtn:hover {
+    background: rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h1>Feliz Día de San Valentín</h1>
+    <div id="texto"></div>
+</div>
+
+<button id="playBtn">Escuchar</button>
+
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const mensaje = `No sé si te guste o te disguste que haga esto por ti,
+pero quería aprovechar el día para decir que valoro los momentos que compartimos y que espero compartir contigo.
+
+A pesar de todo, te deseo lo mejor,
+que encuentres mucha felicidad
+y que la vida te regale cosas bonitas.
+
+Gracias por lo que fuimos y por la amistad que tenemos ahorita, gracias por esa oportunidad, feliz san valentin, pasatela bonito.`;
+
+let i = 0;
+function escribir() {
+    if (i < mensaje.length) {
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 40);
+    }
+}
+escribir();
+
+const musica = document.getElementById("musica");
+const boton = document.getElementById("playBtn");
+
+boton.addEventListener("click", () => {
+    musica.volume = 0;
+    musica.play();
+    let fade = setInterval(() => {
+        if (musica.volume < 1) {
+            musica.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+    boton.style.display = "none";
+});
+</script>
+
+</body>
+</html>
